@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply font-sans;
+  }
+
+  body {
+    @apply bg-ink-950 text-white/90 font-sans antialiased min-h-screen overflow-x-hidden;
+  }
+
+  ::selection {
+    @apply bg-gold-300/30 text-white;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-ink-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gold-500/40 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gold-500/60;
+  }
+
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(201, 154, 77, 0.4) #0f1320;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-gold-300/60 ring-offset-2 ring-offset-ink-950 rounded;
+  }
+
+  .sr-only-focusable {
+    @apply sr-only;
+  }
+
+  .sr-only-focusable:focus {
+    @apply not-sr-only fixed top-4 left-4 z-[100] px-5 py-3 rounded-2xl bg-ink-900 text-white border border-gold-300/50;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-glass backdrop-blur-2xl border border-glass-border rounded-3xl shadow-glass relative overflow-hidden;
+  }
+
+  .glass-panel-hover {
+    @apply glass-panel transition-all hover:border-gold-300/30 hover:shadow-glow;
+  }
+
+  .btn-primary {
+    @apply px-8 py-3.5 rounded-full bg-gradient-to-r from-gold-300 to-gold-400 text-ink-950 font-semibold shadow-glow transition-all hover:-translate-y-0.5 hover:shadow-glow-lg active:translate-y-0;
+  }
+
+  .btn-glass {
+    @apply glass-panel px-8 py-3.5 rounded-full text-white font-medium hover:bg-glass-light hover:border-gold-300/40 transition-all hover:-translate-y-0.5;
+  }
+
+  .btn-ghost {
+    @apply px-6 py-2.5 rounded-full border border-white/15 text-white/80 hover:border-gold-300/50 hover:text-white transition-all;
+  }
+
+  .input-glass {
+    @apply w-full px-5 py-3.5 rounded-2xl bg-white/[0.04] border border-white/10 text-white placeholder:text-white/40 outline-none focus:border-gold-300/50 focus:ring-2 focus:ring-gold-300/20 transition;
+  }
+
+  .chip {
+    @apply px-5 py-2 rounded-full bg-white/[0.04] border border-white/10 text-white/70 text-sm cursor-pointer transition hover:border-gold-300/40 hover:text-white;
+  }
+
+  .chip-active {
+    @apply bg-gradient-to-r from-gold-300/20 to-gold-400/10 border-gold-300/50 text-white;
+  }
+
+  .section-title {
+    @apply font-display text-4xl md:text-5xl font-bold tracking-tight;
+  }
+
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-gold-200 via-gold-300 to-gold-400 bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 70%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent);
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+}
